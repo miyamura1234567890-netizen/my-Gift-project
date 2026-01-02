@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <style>
+        body { background-color: #ffe4e1; font-family: 'Arial', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; color: #d05a7e; text-align: center; overflow-x: hidden; }
+        .card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 85%; max-width: 400px; position: relative; z-index: 10; }
+        .hidden { display: none; }
+        .btn { background: #ff69b4; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 15px; font-size: 16px; transition: 0.3s; }
+        .btn:hover { transform: scale(1.05); }
+        input { padding: 12px; border-radius: 10px; border: 1px solid #ffb6c1; width: 80%; margin-top: 10px; text-align: center; font-size: 18px; }
+        
+        /* เมนูหลัก */
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .menu-item { background: #fff0f5; padding: 20px; border-radius: 15px; cursor: pointer; border: 1px solid #ffb6c1; transition: 0.3s; display: flex; flex-direction: column; align-items: center; }
+        .menu-item:hover { background: #ffdae9; }
+        .menu-icon { font-size: 30px; margin-bottom: 5px; }
+
+        /* ส่วนแสดงเวลา (Counter) */
+        .time-container { display: flex; justify-content: space-between; margin-top: 20px; }
+        .time-box { background: #ff69b4; color: white; padding: 10px; border-radius: 10px; width: 22%; font-size: 12px; }
+        .time-box span { display: block; font-size: 18px; font-weight: bold; }
+        .profile-img { width: 150px; height: 150px; border-radius: 15px; object-fit: cover; margin: 15px 0; border: 3px solid #ffb6c1; }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="card">
+        <h1>มีของขวัญมาส่ง!</h1>
+        <div style="font-size: 80px; margin: 20px;">🎁</div>
+        <button class="btn" onclick="goToStep(2)">เปิดกล่อง</button>
+    </div>
+
+    <div id="step2" class="card hidden">
+        <h1>กรอกรหัสผ่าน</h1>
+        <p style="font-size: 14px;">คำใบ้: วันที่เริ่มคบกัน (เช่น 1234)</p>
+        <input type="password" id="passInput" placeholder="xxxx">
+        <br>
+        <button class="btn" onclick="checkPass()">ยืนยัน</button>
+    </div>
+
+<div id="step3" class="card hidden" style="background: #000; padding: 0; overflow: hidden; border: none; min-height: 400px;">
+    
+    <div style="padding: 20px;">
+        <h2 style="color: #ffb6c1;">ดอกไม้นี้สำหรับคนพิเศษอย่างเธอ🤍</h2>
+    </div>
+
+    <div class="video-box">
+        <video id="myFlowerVideo"
+       width="100%"
+       height="auto"
+       loop
+       muted
+       autoplay
+       playsinline
+       style="border-radius: 10px;">
+            <source src="flower.mp4" type="video/mp4">
+            เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+        </video>
+    </div>
+
+    <div style="padding: 20px;">
+        <button class="btn" style="background: #ffb6c1; color: #333;" onclick="goToStep(4)">รับดอกไม้แล้วไปต่อ</button>
+    </div>
+</div>
+
+<style>
+    .video-box {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        /* เพิ่มแสงเรืองแสงรอบวิดีโอให้เหมือนในรูป */
+        filter: drop-shadow(0 0 15px #ff69b4);
+    }
+</style>
+<script>
+function goToStep(step) {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+  const target = document.getElementById('step' + step);
+  target.classList.remove('hidden');
+
+  if (step === 3) {
+    const video = document.getElementById('myFlowerVideo');
+    video.currentTime = 0;
+    video.play();
+  }
+}
+</script>
+    <div id="step4" class="card hidden">
+        <h1>เลือกเมนู 💖</h1>
+        <div class="menu-grid">
+            <div class="menu-item" onclick="goToStep(5)">
+                <span class="menu-icon">📅</span>
+                <span>เราคบกันมา<br>นานเท่าไหร่แล้วนะ</span>
+            </div>
+               <div class="menu-item" onclick="goToStep(6)">
+                  <span class="menu-icon">💌</span><br>
+                  <span>จดหมายถึงคนน่ารัก</span>
+           </div>
+                <div class="menu-item" onclick="startQuiz()">
+                 <span class="menu-icon">🎡</span>
+                  <span>เดทแรก<br>ไปเที่ยวไหนดี</span>
+        </div>
+            <div class="menu-item" onclick="startMemory()">
+                <span class="menu-icon">📸</span>
+                <span>ความทรงจำ</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="step5" class="card hidden">
+        <p>ตั้งแต่วันแรกที่คบกัน</p>
+        <h2 id="mainDayDisplay">0 วัน</h2>
+        
+        <img src="an.jpg" class="profile-img" alt="รูปคู่ของเรา">
+        
+        <div class="time-container">
+            <div class="time-box"><span id="days">0</span>วัน</div>
+            <div class="time-box"><span id="hours">0</span>ชม.</div>
+            <div class="time-box"><span id="mins">0</span>นาที</div>
+            <div class="time-box"><span id="secs">0</span>วิ</div>
+        </div>
+        <button class="btn" style="background: #999;" onclick="goToStep(4)">ย้อนกลับ</button>
+    </div>
+
+    <script>
+        // *** แก้ไขวันที่เริ่มคบกันตรงนี้ (ปี-เดือน-วัน) ***
+        const startDate = new Date("2019-12-05T00:00:00");
+
+        function goToStep(step) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+        }
+
+        function checkPass() {
+            if(document.getElementById('passInput').value === '1234') {
+                goToStep(3);
+            } else {
+                alert('รหัสไม่ถูกต้องนะ');
+            }
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h;
+            document.getElementById('mins').innerText = m;
+            document.getElementById('secs').innerText = s;
+            document.getElementById('mainDayDisplay').innerText = d + " วัน";
+        }
+
+        // อัปเดตเวลาทุก 1 วินาที
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
+<div id="step6" class="card hidden" style="background: #fce4ec; min-height: 450px;">
+    <h2 style="color: #d81b60;">จดหมายถึงคนน่ารัก 💌</h2>
+    
+    <div class="envelope-wrapper" onclick="openAndShowMessage()">
+        <div class="envelope">
+            <div class="lid"></div>
+            <div class="heart-seal">❤️</div>
+        </div>
+    </div>
+    <p style="color: #888; font-size: 13px;">(แตะที่ซองจดหมายเพื่อเปิดอ่านนะ)</p>
+
+    <div id="messagePopup" class="popup-overlay hidden">
+        <div class="popup-content">
+            <h2 style="color: #333;">Happy Anniversary</h2>
+            <div style="line-height: 1.6; color: #444; margin-bottom: 20px;">
+                สุกสันวันครบรอบนะ ขอบคุณที่ค่อยอยู่ข้างกันเสมอ <br>
+                ขอบคุณรอยยิ้มของเธอที่ทำให้วันที่แย่ของผนดีขื้นได้ <br>
+                ขอบคุณทุกคำพูดที่เธอค่อยสอนให้ผนดีขื้นตั้งแต่เธอก้าวเข้ามาในชีวิดเรา <br>
+                เราก็มีความสุขมากเลยนะ และ เรารู้สืกโชดดีมากเลยละที่เป็นเธอ <br>
+                  รักนะจุ๊บๆ😘🤍
+            </div>
+            <button class="btn" style="background: #d81b60; color: white;" onclick="closePopup()">ปิดจดหมาย</button>
+        </div>
+    </div>
+
+    <button class="btn" style="background: #999;" onclick="goToStep(4)">ย้อนกลับ</button>
+
+    <style>
+        .envelope-wrapper { position: relative; width: 200px; height: 150px; background: #f8bbd0; margin: 40px auto; border-radius: 0 0 10px 10px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .envelope-wrapper::before { content: ""; position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 75px solid #f48fb1; z-index: 2; }
+        .lid { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-top: 80px solid #f06292; transform-origin: top; transition: transform 0.6s ease; z-index: 3; }
+        .heart-seal { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 30px; z-index: 4; transition: 0.3s; }
+        
+        /* สั่งให้ฝาเปิด */
+        .envelope-wrapper.open .lid { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .heart-seal { opacity: 0; }
+
+        /* สไตล์ Popup */
+        .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .popup-overlay.hidden { display: none; }
+        .popup-content { background: white; padding: 30px; border-radius: 20px; width: 80%; max-width: 350px; text-align: center; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+
+    <script>
+        function openAndShowMessage() {
+            // สั่งเปิดฝาซอง
+            document.querySelector('.envelope-wrapper').classList.add('open');
+            // รอ 0.6 วิ แล้วค่อยโชว์ข้อความ
+            setTimeout(() => {
+                document.getElementById('messagePopup').classList.remove('hidden');
+            }, 600);
+        }
+
+        function closePopup() {
+            document.getElementById('messagePopup').classList.add('hidden');
+            document.querySelector('.envelope-wrapper').classList.remove('open');
+        }
+    </script>
+</div>
+<style>
+        /* สไตล์ซองจดหมายเดิมของคุณ */
+        .envelope-wrapper { position: relative; width: 200px; height: 150px; background: #f8bbd0; margin: 40px auto; border-radius: 0 0 10px 10px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 5; }
+        .envelope-wrapper::before { content: ""; position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 75px solid #f48fb1; z-index: 2; }
+        .lid { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-top: 80px solid #f06292; transform-origin: top; transition: transform 0.6s ease; z-index: 3; }
+        .heart-seal { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 30px; z-index: 4; transition: 0.3s; }
+        .envelope-wrapper.open .lid { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .heart-seal { opacity: 0; }
+
+        /* --- เอฟเฟกต์หัวใจพุ่ง (CSS) --- */
+        .heart-particle {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 10;
+            animation: flyBurst 1.5s ease-out forwards;
+        }
+        @keyframes flyBurst {
+            0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0) rotate(var(--r)); opacity: 0; }
+        }
+
+        /* สไตล์ Popup */
+        .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .popup-overlay.hidden { display: none !important; }
+        .popup-content { background: white; padding: 30px; border-radius: 20px; width: 80%; max-width: 350px; text-align: center; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+
+    <script>
+        // --- ส่วนควบคุม (JavaScript) ---
+        function openAndShowMessage() {
+            const env = document.querySelector('.envelope-wrapper');
+            if(env.classList.contains('open')) return;
+
+            // 1. สั่งเปิดซอง
+            env.classList.add('open');
+
+            // 2. สร้างหัวใจพุ่งกระจาย
+            const container = document.getElementById('step6');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.classList.add('heart-particle');
+                
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                
+                // สุ่มทิศทาง
+                heart.style.setProperty('--x', (Math.random() * 400 - 200) + 'px');
+                heart.style.setProperty('--y', (Math.random() * -300 - 50) + 'px');
+                heart.style.setProperty('--r', (Math.random() * 720) + 'deg');
+                
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 1500);
+            }
+
+            // 3. แสดงข้อความตามหลัง (0.6 วินาที)
+            setTimeout(() => {
+                document.getElementById('messagePopup').classList.remove('hidden');
+            }, 600);
+        }
+
+        function closePopup() {
+            document.getElementById('messagePopup').classList.add('hidden');
+            document.querySelector('.envelope-wrapper').classList.remove('open');
+        }
+    </script>
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<style>
+    /* 2. ส่วน CSS สำหรับหัวใจที่ตกลงมา */
+    .falling-heart {
+        position: fixed;
+        top: -10px;
+        color: #ff4d6d; /* สีหัวใจ */
+        font-size: 20px;
+        user-select: none;
+        pointer-events: none;
+        z-index: 9999;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(105vh) rotate(360deg);
+        }
+    }
+</style>
+
+<script>
+    // 3. ส่วน JavaScript สำหรับสร้างหัวใจ และสั่งเล่นเพลง
+    
+    // ฟังก์ชันสร้างหัวใจตกลงมา
+    function createFallingHeart() {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤️'; // สามารถเปลี่ยนเป็นอิโมจิอื่นได้ เช่น 💖 ✨
+        heart.classList.add('falling-heart');
+        
+        // สุ่มตำแหน่งแนวนอน
+        heart.style.left = Math.random() * 100 + "vw";
+        
+        // สุ่มขนาดหัวใจ
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        
+        // สุ่มความเร็วในการตก (3 - 7 วินาที)
+        const duration = Math.random() * 4 + 3;
+        heart.style.animationDuration = duration + "s";
+        
+        // สุ่มความจาง
+        heart.style.opacity = Math.random() * 0.5 + 0.5;
+
+        document.body.appendChild(heart);
+
+        // ลบหัวใจออกเมื่อตกถึงพื้นเพื่อไม่ให้หนักเครื่อง
+        setTimeout(() => {
+            heart.remove();
+        }, duration * 1000);
+    }
+
+    // ให้สร้างหัวใจใหม่ทุกๆ 300 มิลลิวินาที (ปรับตัวเลขให้หัวใจเยอะ/น้อยได้)
+    setInterval(createFallingHeart, 300);
+
+    // 4. ส่วนสั่งเล่นเพลงอัตโนมัติ (เนื่องจาก Browser มักบล็อกเพลงเล่นเอง
+    // เราจะสั่งให้เพลงเริ่มเล่นทันทีที่คุณกดปุ่มใดก็ได้บนหน้าจอครั้งแรก)
+    document.addEventListener('click', function() {
+        const music = document.getElementById('bgMusic');
+        music.play();
+    }, { once: true }); // ให้ทำงานแค่ครั้งเดียวเมื่อคลิกครั้งแรก
+</script> 
+ <div id="quiz-step" class="card hidden" style="background: #fffafa;">
+    <div style="background: white; border-radius: 20px; border: 2px dashed #ffb6c1; padding: 25px; min-height: 450px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <div style="text-align: left; margin-bottom: 15px;">
+                <span id="quiz-number" style="border: 1px solid #ffb6c1; color: #ff8fa3; padding: 4px 12px; border-radius: 15px; font-size: 13px; font-weight: bold;">ข้อ 1/4</span>
+            </div>
+            <h3 id="quiz-question" style="color: #444; font-size: 18px; margin-bottom: 25px; line-height: 1.5;">คำถาม...</h3>
+            <div id="quiz-options" style="display: flex; flex-direction: column; gap: 12px;">
+                </div>
+        </div>
+        <div style="margin-top: 20px;">
+            <button id="next-quiz-btn" class="hidden" onclick="nextQuestion()" style="background: #ffb6c1; border: none; padding: 12px; border-radius: 10px; color: white; cursor: pointer; width: 100%; font-weight: bold;">ข้อต่อไป</button>
+        </div>
+    </div>
+    <button class="btn" style="background: #999; width: 100px; margin-top: 15px;" onclick="goToStep(4)">ย้อนกลับ</button>
+</div>
+
+<style>
+    .quiz-opt {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 15px;
+        text-align: left;
+        cursor: pointer;
+        color: #4b89dc;
+        transition: 0.2s;
+    }
+    .quiz-opt:hover { background: #fff0f5; }
+    .quiz-opt.selected { background: #ffe4e8 !important; border-color: #ffb6c1 !important; font-weight: bold; }
+    .hidden { display: none !important; }
+</style>
+
+<script>
+    // 1. ฟังก์ชันเปลี่ยนหน้า (ต้องมีอันนี้ทุกหน้าถึงจะกดไปไหนมาไหนได้)
+    function goToStep(stepId) {
+        document.querySelectorAll('.card').forEach(card => {
+            card.classList.add('hidden');
+        });
+        let targetId = typeof stepId === 'number' ? 'step' + stepId : stepId;
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+            targetElement.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+    }
+
+    // 2. ข้อมูลคำถาม 4 ข้อที่คุณตั้งใจไว้
+    const quizData = [
+        { q: "1. เดทแรกอยากไปเที่ยวที่ไหน?", a: ["ห้าง", "สวนสนุก", "หอศิลป์", "เที่ยวต่างประเทศ"] },
+        { q: "2. ถ้าไปเดทแรก เธออยากกินอะไร?", a: ["ปิ้งย่าง", "ชาบู", "ร้านข้างทาง", "อาหารต่างถิ่น"] },
+        { q: "3. เดทแรก เธออยากทานของหวานอะไรที่สุด?", a: ["ชานม", "ไอติม", "ขนมเบเกอรี่", "สายไหม"] },
+        { q: "4. กิจกรรมอะไรเธออยากทำตอนไปเดทแรก?", a: ["จับมือ", "ถ่ายรูป", "แลกของกัน", "Kiss"] }
+    ];
+
+    let currentQuiz = 0;
+
+    // 3. ฟังก์ชันเริ่มควิซ
+    function startQuiz() {
+        currentQuiz = 0;
+        showQuestion();
+        goToStep('quiz-step'); 
+    }
+
+    function showQuestion() {
+        const data = quizData[currentQuiz];
+        document.getElementById('quiz-number').innerText = `ข้อ ${currentQuiz + 1}/${quizData.length}`;
+        document.getElementById('quiz-question').innerText = data.q;
+        const optionsDiv = document.getElementById('quiz-options');
+        optionsDiv.innerHTML = '';
+        
+        data.a.forEach((opt) => {
+            const btn = document.createElement('div');
+            btn.className = 'quiz-opt';
+            btn.innerText = opt;
+            btn.onclick = () => {
+                document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                document.getElementById('next-quiz-btn').classList.remove('hidden');
+            };
+            optionsDiv.appendChild(btn);
+        });
+        document.getElementById('next-quiz-btn').classList.add('hidden');
+    }
+
+    function nextQuestion() {
+        currentQuiz++;
+        if(currentQuiz < quizData.length) {
+            showQuestion();
+        } else {
+            alert("ตอบครบแล้ว! ไว้ไปเดทกันนะ ❤️");
+            goToStep(4);
+        }
+    }
+</script>
+<div id="memory-step" class="card hidden" style="background: #fffafa;">
+    <div style="background: white; border-radius: 20px; border: 2px dashed #ffb6c1; padding: 20px; text-align: center;">
+        
+        <div class="slider-container" style="position: relative; width: 100%; max-width: 300px; margin: 0 auto; overflow: hidden; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <div id="slides" style="display: flex; transition: transform 0.5s ease-in-out;">
+                <img src="or.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover; aspect-ratio: 1/1;">
+                <img src="lm.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover; aspect-ratio: 1/1;">
+                <img src="mg.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover; aspect-ratio: 1/1;">
+                <img src="lo.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover; aspect-ratio: 1/1;">
+                <img src="myl.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover; aspect-ratio: 1/1;">
+            </div>
+            
+            <button onclick="changeSlide(-1)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.7); border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">❮</button>
+            <button onclick="changeSlide(1)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.7); border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">❯</button>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <p style="color: #ff8fa3; font-family: 'Dancing Script', cursive; font-size: 22px; margin-bottom: 5px;">I'm So Lucky to Have u</p>
+            <p style="color: #888; font-size: 13px;">ขอบคุณที่สร้างความทรงจำดีๆ ร่วมกันนะ ❤️</p>
+        </div>
+
+    </div>
+    <button class="btn" style="background: #999; width: 100px; margin-top: 15px;" onclick="goToStep(4)">ย้อนกลับ</button>
+</div>
+
+<script>
+    let currentSlide = 0;
+
+    function startMemory() {
+        currentSlide = 0;
+        updateSlidePosition();
+        goToStep('memory-step');
+    }
+
+    function changeSlide(direction) {
+        const slides = document.querySelectorAll('#slides img');
+        currentSlide += direction;
+
+        if (currentSlide >= slides.length) currentSlide = 0;
+        if (currentSlide < 0) currentSlide = slides.length - 1;
+
+        updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+        const slidesContainer = document.getElementById('slides');
+        slidesContainer.style.transform = `translateX(${-currentSlide * 100}%)`;
+    }
+</script>
